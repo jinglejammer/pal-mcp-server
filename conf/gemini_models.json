@@ -26,15 +26,39 @@
   },
   "models": [
     {
-      "model_name": "gemini-3-pro-preview",
-      "friendly_name": "Gemini Pro 3.0 Preview",
+      "model_name": "gemini-3-flash-preview",
+      "friendly_name": "Gemini Flash 3.0 Preview",
+      "aliases": [
+        "gemini3-flash",
+        "gemini-3-flash",
+        "flash3"
+      ],
+      "intelligence_score": 15,
+      "description": "Gemini 3 Flash (1M context) - Pro-grade reasoning at Flash speed and cost, agentic coding, visual/spatial reasoning",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 24576,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "allow_code_generation": true,
+      "max_image_size_mb": 20.0
+    },
+    {
+      "model_name": "gemini-3.1-pro-preview",
+      "friendly_name": "Gemini Pro 3.1 Preview",
       "aliases": [
         "pro",
         "gemini3",
-        "gemini-pro"
+        "gemini-pro",
+        "gemini-3.1-pro"
       ],
-      "intelligence_score": 18,
-      "description": "Deep reasoning + thinking mode (1M context) - Complex problems, architecture, deep analysis",
+      "intelligence_score": 19,
+      "description": "Gemini 3.1 Pro (1M context) - Latest flagship, outperforms 3.0 on reasoning and multimodal. Released Feb 2026.",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "max_thinking_tokens": 32768,
@@ -47,6 +71,28 @@
       "supports_temperature": true,
       "allow_code_generation": true,
       "max_image_size_mb": 32.0
+    },
+    {
+      "model_name": "gemini-3.1-flash-lite-preview",
+      "friendly_name": "Gemini 3.1 Flash Lite Preview",
+      "aliases": [
+        "gemini3-flash-lite",
+        "flashlite3.1",
+        "flash-lite-3.1"
+      ],
+      "intelligence_score": 13,
+      "description": "Gemini 3.1 Flash Lite (1M context) - Ultra cost-efficient for high-volume tasks, translation, extraction. Released Mar 2026.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 24576,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0
     },
     {
       "model_name": "gemini-2.5-pro",
@@ -129,6 +175,28 @@
       "supports_images": true,
       "supports_temperature": true,
       "max_image_size_mb": 20.0
+    },
+    {
+      "model_name": "gemini-3.5-flash",
+      "friendly_name": "Gemini (3.5 Flash)",
+      "aliases": [
+        "gemini3.5-flash",
+        "flash3.5"
+      ],
+      "intelligence_score": 19,
+      "description": "Gemini 3.5 Flash (1M context) - GA May 19 2026, stable. Frontier agentic/coding performance; successor generation to 3.1. NOTE: add gemini-3.5-pro when it ships (~July 17 2026).",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 32768,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "allow_code_generation": true,
+      "max_image_size_mb": 32.0
     }
   ]
 }
