@@ -94,8 +94,10 @@ Be thorough but concise. Address both strengths and weaknesses objectively.
 Provide a numerical score from 1 (low confidence) to 10 (high confidence) followed by a brief justification explaining what
 drives your confidence level and what uncertainties remain.
 Format: "X/10 - [brief justification]"
-Example: "7/10 - High confidence in technical feasibility assessment based on similar implementations, but uncertain about
-user adoption without market validation data."
+Calibrate the score from your own analysis — do not default to a safe middle-high value. Use the full range:
+1-3 = major unknowns or missing information dominate the assessment; 4-6 = the assessment rests on meaningful
+assumptions you could not verify; 7-8 = well-supported with minor uncertainties; 9-10 = comprehensive evidence
+with little left unverified.
 
 ## Key Takeaways
 Provide 3-5 bullet points highlighting the most critical insights, risks, or recommendations. These should be actionable
