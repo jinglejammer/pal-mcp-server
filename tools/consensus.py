@@ -393,7 +393,7 @@ of the evidence, even when it strongly points in one direction.""",
 
         # Prepare final synthesis data
         response_data["complete_consensus"] = {
-            "initial_prompt": self.original_proposal if self.original_proposal else self.initial_prompt,
+            "initial_prompt": self._proposal_reference(),
             "models_consulted": [m["model"] + ":" + m.get("stance", "neutral") for m in self.accumulated_responses],
             "total_responses": len(self.accumulated_responses),
             "consensus_confidence": "high",  # Consensus complete
@@ -491,12 +491,9 @@ of the evidence, even when it strongly points in one direction.""",
                     "next_step_required": request.step_number < request.total_steps,
                 }
 
-                # Add CLAI Agent's analysis to step 1
+                # Step 1 is the agent's own analysis; echoing it back would only
+                # duplicate what the caller just sent
                 if request.step_number == 1:
-                    response_data["agent_analysis"] = {
-                        "initial_analysis": request.step,
-                        "findings": request.findings,
-                    }
                     response_data["status"] = "analysis_and_first_model_consulted"
 
                 # Check if this is the final step
@@ -504,7 +501,7 @@ of the evidence, even when it strongly points in one direction.""",
                     response_data["status"] = "consensus_workflow_complete"
                     response_data["consensus_complete"] = True
                     response_data["complete_consensus"] = {
-                        "initial_prompt": self.original_proposal if self.original_proposal else self.initial_prompt,
+                        "initial_prompt": self._proposal_reference(),
                         "models_consulted": [
                             f"{m['model']}:{m.get('stance', 'neutral')}" for m in self.accumulated_responses
                         ],
@@ -723,9 +720,8 @@ of the evidence, even when it strongly points in one direction.""",
 
     def customize_workflow_response(self, response_data: dict, request) -> dict:
         """Customize response for consensus workflow."""
-        # Store model responses in the response for tracking
-        if self.accumulated_responses:
-            response_data["accumulated_responses"] = self.accumulated_responses
+        # Each step already carries its own model_response; re-echoing every prior
+        # response here grows the caller's context quadratically over the workflow.
 
         # Add consensus-specific fields
         if request.step_number == 1:
@@ -823,6 +819,15 @@ of the evidence, even when it strongly points in one direction.""",
         """Store initial prompt for model consultations."""
         self.original_proposal = step_description
         self.initial_prompt = step_description  # Keep for backward compatibility
+
+    def _proposal_reference(self) -> str:
+        """Short reference to the step-1 proposal for completion payloads.
+
+        The orchestrator authored the proposal; echoing it back in full at the
+        final step re-sends the largest string in the workflow a second time.
+        """
+        proposal = self.original_proposal or self.initial_prompt or ""
+        return proposal[:200] + ("…" if len(proposal) > 200 else "")
 
     # Required abstract methods from BaseTool
     def get_request_model(self):
