@@ -50,8 +50,10 @@ CONSENSUS_WORKFLOW_FIELD_DESCRIPTIONS = {
     "relevant_files": "Optional supporting files that help the consensus analysis. Must be absolute full, non-abbreviated paths.",
     "models": (
         "User-specified list of models to consult (provide at least two entries). "
-        "Each entry may include model, stance (for/against/neutral), and stance_prompt. "
-        "Each (model, stance) pair must be unique, e.g. [{'model':'gpt5','stance':'for'}, {'model':'pro','stance':'against'}]."
+        "Each entry may include model, stance (for/against/neutral), stance_prompt, and thinking_mode "
+        "(minimal/low/medium/high/max, default medium — per-seat reasoning depth; cost scales with depth). "
+        "Each (model, stance) pair must be unique, e.g. "
+        "[{'model':'gpt5','stance':'for'}, {'model':'pro','stance':'against','thinking_mode':'low'}]."
     ),
     "current_model_index": "0-based index of the next model to consult (managed internally).",
     "model_responses": "Internal log of responses gathered so far.",
@@ -114,6 +116,14 @@ class ConsensusRequest(WorkflowRequest):
             for model_config in self.models:
                 model_name = model_config.get("model", "")
                 stance = model_config.get("stance", "neutral")
+
+                thinking_mode = model_config.get("thinking_mode")
+                if thinking_mode is not None and thinking_mode not in ("minimal", "low", "medium", "high", "max"):
+                    raise ValueError(
+                        f"Invalid thinking_mode '{thinking_mode}' for model {model_name}. "
+                        f"Must be one of: minimal, low, medium, high, max."
+                    )
+
                 combination = f"{model_name}:{stance}"
 
                 if combination in seen_combinations:
@@ -231,6 +241,15 @@ of the evidence, even when it strongly points in one direction.""",
                         "model": {"type": "string"},
                         "stance": {"type": "string", "enum": ["for", "against", "neutral"], "default": "neutral"},
                         "stance_prompt": {"type": "string"},
+                        "thinking_mode": {
+                            "type": "string",
+                            "enum": ["minimal", "low", "medium", "high", "max"],
+                            "default": "medium",
+                            "description": (
+                                "Per-seat reasoning depth. Cost scales with depth; "
+                                "use low for cheap seats, high/max only when the decision warrants it."
+                            ),
+                        },
                     },
                     "required": ["model"],
                 },
@@ -617,7 +636,7 @@ of the evidence, even when it strongly points in one direction.""",
                 model_name=model_name,
                 system_prompt=system_prompt,
                 temperature=validated_temperature,
-                thinking_mode="medium",
+                thinking_mode=model_config.get("thinking_mode", "medium"),
                 images=request.images if request.images else None,
             )
 
