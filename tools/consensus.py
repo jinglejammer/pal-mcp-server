@@ -47,7 +47,10 @@ CONSENSUS_WORKFLOW_FIELD_DESCRIPTIONS = {
     "findings": (
         "Step 1: your independent analysis for later synthesis (not shared with other models). Steps 2+: summarize the newest model response."
     ),
-    "relevant_files": "Optional supporting files that help the consensus analysis. Must be absolute full, non-abbreviated paths.",
+    "relevant_files": (
+        "Optional supporting files that help the consensus analysis. Must be absolute full, non-abbreviated paths. "
+        "Pass once on step 1 — the files are embedded into EVERY seat's consultation."
+    ),
     "models": (
         "User-specified list of models to consult (provide at least two entries). "
         "Each entry may include model, stance (for/against/neutral), stance_prompt, and thinking_mode "
@@ -151,6 +154,7 @@ class ConsensusTool(WorkflowTool):
         self.original_proposal: str | None = None  # Store the original proposal separately
         self.models_to_consult: list[dict] = []
         self.accumulated_responses: list[dict] = []
+        self.step1_relevant_files: list[str] = []  # Files from step 1, embedded for EVERY seat
         self._current_arguments: dict[str, Any] = {}
 
     def get_name(self) -> str:
@@ -478,6 +482,10 @@ of the evidence, even when it strongly points in one direction.""",
             self.initial_request = request.step
             self.models_to_consult = request.models or []
             self.accumulated_responses = []
+            # Persist step-1 files: each later step consults one model, and callers
+            # typically pass relevant_files only on step 1 — without this, only the
+            # first seat ever saw the files
+            self.step1_relevant_files = list(request.relevant_files or [])
             # Set total steps: len(models) (each step includes consultation + response)
             request.total_steps = len(self.models_to_consult)
 
@@ -606,9 +614,10 @@ of the evidence, even when it strongly points in one direction.""",
             # CRITICAL: Use the original proposal from step 1, NOT what's in request.step for steps 2+!
             # Steps 2+ contain summaries/notes that must NEVER be sent to other models
             prompt = self.original_proposal if self.original_proposal else self.initial_prompt
-            if request.relevant_files:
+            relevant_files = request.relevant_files or self.step1_relevant_files
+            if relevant_files:
                 file_content, _ = self._prepare_file_content_for_prompt(
-                    request.relevant_files,
+                    relevant_files,
                     None,  # Use None instead of request.continuation_id for blinded consensus
                     "Context files",
                     model_context=model_context,
