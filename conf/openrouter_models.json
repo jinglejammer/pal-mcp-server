@@ -25,82 +25,21 @@
   },
   "models": [
     {
-      "model_name": "anthropic/claude-opus-4.5",
+      "model_name": "google/gemini-3-flash-preview",
       "aliases": [
-        "opus",
-        "opus4.5",
-        "claude-opus"
+        "gemini3-flash-openrouter",
+        "flash3-openrouter"
       ],
-      "context_window": 200000,
-      "max_output_tokens": 64000,
-      "supports_extended_thinking": false,
-      "supports_json_mode": false,
-      "supports_function_calling": false,
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
       "supports_images": true,
-      "max_image_size_mb": 5.0,
-      "description": "Claude Opus 4.5 - Anthropic's frontier reasoning model for complex software engineering and agentic workflows",
-      "intelligence_score": 18
-    },
-    {
-      "model_name": "anthropic/claude-sonnet-4.5",
-      "aliases": [
-        "sonnet",
-        "sonnet4.5"
-      ],
-      "context_window": 200000,
-      "max_output_tokens": 64000,
-      "supports_extended_thinking": false,
-      "supports_json_mode": false,
-      "supports_function_calling": false,
-      "supports_images": true,
-      "max_image_size_mb": 5.0,
-      "description": "Claude Sonnet 4.5 - High-performance model with exceptional reasoning and efficiency",
-      "intelligence_score": 12
-    },
-    {
-      "model_name": "anthropic/claude-opus-4.1",
-      "aliases": [
-        "opus4.1"
-      ],
-      "context_window": 200000,
-      "max_output_tokens": 64000,
-      "supports_extended_thinking": false,
-      "supports_json_mode": false,
-      "supports_function_calling": false,
-      "supports_images": true,
-      "max_image_size_mb": 5.0,
-      "description": "Claude Opus 4.1 - Last generation flagship model with strong coding and reasoning",
-      "intelligence_score": 14
-    },
-    {
-      "model_name": "anthropic/claude-sonnet-4.1",
-      "aliases": [
-        "sonnet4.1"
-      ],
-      "context_window": 200000,
-      "max_output_tokens": 64000,
-      "supports_extended_thinking": false,
-      "supports_json_mode": false,
-      "supports_function_calling": false,
-      "supports_images": true,
-      "max_image_size_mb": 5.0,
-      "description": "Claude Sonnet 4.1 - Last generation high-performance model with exceptional reasoning and efficiency",
-      "intelligence_score": 10
-    },
-    {
-      "model_name": "anthropic/claude-3.5-haiku",
-      "aliases": [
-        "haiku"
-      ],
-      "context_window": 200000,
-      "max_output_tokens": 64000,
-      "supports_extended_thinking": false,
-      "supports_json_mode": false,
-      "supports_function_calling": false,
-      "supports_images": true,
-      "max_image_size_mb": 5.0,
-      "description": "Claude 3 Haiku - Fast and efficient with vision",
-      "intelligence_score": 8
+      "max_image_size_mb": 20.0,
+      "allow_code_generation": true,
+      "description": "Gemini 3 Flash via OpenRouter - Pro-grade reasoning at Flash speed",
+      "intelligence_score": 15
     },
     {
       "model_name": "google/gemini-3-pro-preview",
@@ -355,7 +294,6 @@
     {
       "model_name": "openai/gpt-5-codex",
       "aliases": [
-        "codex",
         "gpt5codex"
       ],
       "context_window": 400000,
