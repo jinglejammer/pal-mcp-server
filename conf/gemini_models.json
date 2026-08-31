@@ -184,7 +184,29 @@
         "flash3.5"
       ],
       "intelligence_score": 19,
-      "description": "Gemini 3.5 Flash (1M context) - GA May 19 2026, stable. Frontier agentic/coding performance; successor generation to 3.1. NOTE: add gemini-3.5-pro when it ships (~July 17 2026).",
+      "description": "Gemini 3.5 Flash (1M context) - GA May 19 2026, stable. Frontier agentic/coding performance; successor generation to 3.1. Superseded by gemini-3.7-flash (cheaper AND stronger); gemini-3.5-pro never shipped (three missed GA targets as of Aug 2026).",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 32768,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "allow_code_generation": true,
+      "max_image_size_mb": 32.0
+    },
+    {
+      "model_name": "gemini-3.7-flash",
+      "friendly_name": "Gemini (3.7 Flash)",
+      "aliases": [
+        "gemini3.7-flash",
+        "flash3.7"
+      ],
+      "intelligence_score": 20,
+      "description": "Gemini 3.7 Flash (1M context) - GA stable, verified ai.google.dev 2026-08-31. Google's most capable Flash: complex coding + agentic workflows. $0.75/$3.75 per MTok intro pricing through Dec 31 2026 (doubles Jan 1 2027) - cheaper than 3.5 Flash. Thinking levels low/medium/high only (minimal returns an error). Current Google flagship for zen seats.",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "max_thinking_tokens": 32768,
