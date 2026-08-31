@@ -320,7 +320,7 @@
         "5.4"
       ],
       "intelligence_score": 19,
-      "description": "GPT-5.4 (1M context, 128K output) - Latest flagship with reasoning, vision, and 1M context. Released Mar 2026.",
+      "description": "GPT-5.4 (1M context, 128K output) - Released Mar 2026. Superseded by the gpt-5.6 family; removed from OPENAI_ALLOWED_MODELS 2026-08-31 after JON-1362 refreshed the startup-code-review consensus seats (its last pin).",
       "context_window": 1050000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
