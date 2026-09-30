@@ -482,6 +482,78 @@
       "default_reasoning_effort": "medium",
       "allow_code_generation": true,
       "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6-astra",
+      "friendly_name": "OpenAI (GPT-6 Astra)",
+      "aliases": [
+        "gpt6-astra",
+        "astra"
+      ],
+      "intelligence_score": 20,
+      "description": "GPT-6 Astra (1.05M context, 128K output) - OpenAI's most capable model (flagship, no preview label), verified developers.openai.com 2026-09-29. $10/$50 per MTok; prompts over 272K input tokens bill 2x input and 1.5x output for the whole request. Reasoning effort low/medium/high/xhigh/max (none and minimal unsupported). The docs state no default: medium is chosen here, and PAL sends default_reasoning_effort on every call. Replaces gpt-5.5-pro ($30/$180) for tail-risk consults. Knowledge cutoff Apr 30 2026.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6.1-sol",
+      "friendly_name": "OpenAI (GPT-6.1 Sol)",
+      "aliases": [
+        "gpt6.1-sol",
+        "gpt-6.1",
+        "gpt6.1"
+      ],
+      "intelligence_score": 20,
+      "description": "GPT-6.1 Sol (1.05M context, 128K output) - near-Astra performance at lower cost; OpenAI's recommended model for complex coding (Codex + code-generation docs prefer it over gpt-5.3-codex), verified developers.openai.com 2026-09-29. $2/$10 per MTok; prompts over 272K input tokens bill 2x input and 1.5x output for the whole request. Reasoning effort low/medium (default)/high/xhigh/max; none and minimal are rejected. Supersedes gpt-6-sol (same price, not registered) and is cheaper than gpt-5.6-sol and gpt-5.6-terra. Knowledge cutoff Apr 30 2026.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6-luna",
+      "friendly_name": "OpenAI (GPT-6 Luna)",
+      "aliases": [
+        "gpt6-luna"
+      ],
+      "intelligence_score": 17,
+      "description": "GPT-6 Luna (1.05M context, 128K output) - OpenAI's most efficient model for focused, high-volume tasks, verified developers.openai.com 2026-09-29. $0.10/$0.50 per MTok (half gpt-5.6-luna's input, under half its output); prompts over 272K input tokens bill 2x input and 1.5x output for the whole request. Reasoning effort none/low/medium (default)/high/xhigh/max. Cheapest frontier-family seat across all providers. Knowledge cutoff May 18 2026.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
     }
   ]
 }

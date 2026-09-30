@@ -219,6 +219,70 @@
       "supports_temperature": true,
       "allow_code_generation": true,
       "max_image_size_mb": 32.0
+    },
+    {
+      "model_name": "gemini-3.8-flash",
+      "friendly_name": "Gemini (3.8 Flash)",
+      "aliases": [
+        "gemini3.8-flash",
+        "flash3.8"
+      ],
+      "intelligence_score": 20,
+      "description": "Gemini 3.8 Flash (1M context) - GA stable (latest update Sep 2026), verified ai.google.dev 2026-09-29. Google's most intelligent Flash: long-horizon software engineering, agents, complex workflows. $0.75/$3.75 per MTok intro pricing through Dec 31 2026 ($1.50/$7.50 from Jan 1 2027) - same price as 3.7 Flash. Thinking levels low/medium/high only, default medium (minimal returns an error). Current Google flagship for zen seats.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 32768,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "allow_code_generation": true,
+      "max_image_size_mb": 32.0
+    },
+    {
+      "model_name": "gemini-3.5-flash-lite",
+      "friendly_name": "Gemini 3.5 Flash Lite",
+      "aliases": [
+        "gemini3.5-flash-lite",
+        "flashlite3.5",
+        "flash-lite-3.5"
+      ],
+      "intelligence_score": 14,
+      "description": "Gemini 3.5 Flash-Lite (1M context) - GA stable (latest update Jul 2026), verified ai.google.dev 2026-09-29. Cost-efficient: high-volume agentic tasks, translation, simple data processing. $0.30/$2.50 per MTok. Thinking levels minimal/low/medium/high, default minimal.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 24576,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0
+    },
+    {
+      "model_name": "gemini-3.1-flash-lite",
+      "friendly_name": "Gemini 3.1 Flash Lite",
+      "aliases": [
+        "gemini3.1-flash-lite"
+      ],
+      "intelligence_score": 13,
+      "description": "Gemini 3.1 Flash-Lite (1M context) - GA stable release of gemini-3.1-flash-lite-preview (latest update May 2026), verified ai.google.dev 2026-09-29. Cheapest Gemini text model: straightforward high-volume tasks, translation, transcription. $0.25/$1.50 per MTok (text/image/video input; $0.50 audio). Thinking supported; the docs do not list its thinking levels.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 24576,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0
     }
   ]
 }
