@@ -42,6 +42,15 @@ class GeminiModelProvider(RegistryBackedProviderMixin, ModelProvider):
         "max": 1.0,  # 100% of max - full thinking budget
     }
 
+    # Gemini 4 models reject integer thinking_budget (HTTP 400) and MINIMAL; use discrete thinking_level.
+    GEMINI_4_THINKING_LEVELS = {
+        "minimal": "LOW",
+        "low": "LOW",
+        "medium": "MEDIUM",
+        "high": "HIGH",
+        "max": "HIGH",
+    }
+
     def __init__(self, api_key: str, **kwargs):
         """Initialize Gemini provider with API key and optional base URL."""
         self._ensure_registry()
@@ -194,12 +203,28 @@ class GeminiModelProvider(RegistryBackedProviderMixin, ModelProvider):
 
         # Add thinking configuration for models that support it
         if capabilities.supports_extended_thinking and effective_thinking_mode in self.THINKING_BUDGETS:
-            # Get model's max thinking tokens and calculate actual budget
-            model_config = capability_map.get(resolved_model_name)
-            if model_config and model_config.max_thinking_tokens > 0:
-                max_thinking_tokens = model_config.max_thinking_tokens
-                actual_thinking_budget = int(max_thinking_tokens * self.THINKING_BUDGETS[effective_thinking_mode])
-                generation_config.thinking_config = types.ThinkingConfig(thinking_budget=actual_thinking_budget)
+            if resolved_model_name.startswith("gemini-4"):
+                level_name = self.GEMINI_4_THINKING_LEVELS.get(effective_thinking_mode, "MEDIUM")
+                if (
+                    effective_thinking_mode == "max"
+                    and resolved_model_name in {"gemini-4-hydrogen", "gemini-4-neon"}
+                    and hasattr(types, "ThinkingLevel")
+                    and hasattr(types.ThinkingLevel, "XHIGH")
+                ):
+                    level_name = "XHIGH"
+                thinking_level = (
+                    getattr(types.ThinkingLevel, level_name, level_name)
+                    if hasattr(types, "ThinkingLevel")
+                    else level_name
+                )
+                generation_config.thinking_config = types.ThinkingConfig(thinking_level=thinking_level)
+            else:
+                # Get model's max thinking tokens and calculate actual budget
+                model_config = capability_map.get(resolved_model_name)
+                if model_config and model_config.max_thinking_tokens > 0:
+                    max_thinking_tokens = model_config.max_thinking_tokens
+                    actual_thinking_budget = int(max_thinking_tokens * self.THINKING_BUDGETS[effective_thinking_mode])
+                    generation_config.thinking_config = types.ThinkingConfig(thinking_budget=actual_thinking_budget)
 
         # Retry logic with progressive delays
         max_retries = 4  # Total of 4 attempts
@@ -475,8 +500,25 @@ class GeminiModelProvider(RegistryBackedProviderMixin, ModelProvider):
             """Return best model from candidates (sorted for consistency)."""
             return sorted(candidates, reverse=True)[0] if candidates else None
 
+        def find_first(preferences: list[str]) -> Optional[str]:
+            for model in preferences:
+                if model in allowed_models:
+                    return model
+            return None
+
         if category == ToolModelCategory.EXTENDED_REASONING:
-            # For extended reasoning, prefer models with thinking support
+            preferred = find_first(
+                [
+                    "gemini-4-carbon",
+                    "gemini-4-neon",
+                    "gemini-4-hydrogen",
+                    "gemini-3.8-flash",
+                    "gemini-3.7-flash",
+                    "gemini-3.1-pro-preview",
+                ]
+            )
+            if preferred:
+                return preferred
             # First try Pro models that support thinking
             pro_thinking = [
                 m
@@ -499,13 +541,33 @@ class GeminiModelProvider(RegistryBackedProviderMixin, ModelProvider):
                 return find_best(pro_models)
 
         elif category == ToolModelCategory.FAST_RESPONSE:
-            # Prefer Flash models for speed
+            preferred = find_first(
+                [
+                    "gemini-3.8-flash",
+                    "gemini-4-hydrogen",
+                    "gemini-3.7-flash",
+                    "gemini-3.5-flash-lite",
+                    "gemini-3.1-flash-lite",
+                ]
+            )
+            if preferred:
+                return preferred
             flash_models = [m for m in allowed_models if "flash" in m]
             if flash_models:
                 return find_best(flash_models)
 
         # Default for BALANCED or as fallback
-        # Prefer Flash for balanced use, then Pro, then anything
+        preferred = find_first(
+            [
+                "gemini-3.8-flash",
+                "gemini-4-hydrogen",
+                "gemini-4-neon",
+                "gemini-3.7-flash",
+                "gemini-4-carbon",
+            ]
+        )
+        if preferred:
+            return preferred
         flash_models = [m for m in allowed_models if "flash" in m]
         if flash_models:
             return find_best(flash_models)

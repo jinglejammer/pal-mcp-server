@@ -1,0 +1,108 @@
+{
+  "_README": {
+    "description": "Model metadata for native Anthropic Claude API access.",
+    "documentation": "https://docs.anthropic.com/en/docs/about-claude/models",
+    "usage": "Models listed here are exposed directly through the Anthropic provider when ANTHROPIC_API_KEY is set. Aliases are case-insensitive.",
+    "field_notes": "Matches providers/shared/model_capabilities.py. Claude 5.5 models use adaptive thinking controlled via output_config.effort and reject sampling temperature."
+  },
+  "models": [
+    {
+      "model_name": "claude-opus-5-5",
+      "friendly_name": "Anthropic (Claude Opus 5.5)",
+      "aliases": [
+        "opus-5.5",
+        "claude-opus-5.5",
+        "opus5.5",
+        "opus"
+      ],
+      "intelligence_score": 20,
+      "description": "Claude Opus 5.5 (1M context, 64K output) - Anthropic flagship for long-horizon agentic coding, deep architecture, and adversarial code review, verified platform.claude.com 2026-12-05. $4.00/$20.00 per MTok ($0.20 cache read). Adaptive thinking via output_config.effort (low/medium/high); rejects temperature.",
+      "context_window": 1000000,
+      "max_output_tokens": 64000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "max_image_size_mb": 20.0,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "claude-sonnet-5-5",
+      "friendly_name": "Anthropic (Claude Sonnet 5.5)",
+      "aliases": [
+        "sonnet-5.5",
+        "claude-sonnet-5.5",
+        "sonnet5.5",
+        "sonnet"
+      ],
+      "intelligence_score": 19,
+      "description": "Claude Sonnet 5.5 (1M context, 64K output) - Balanced speed and frontier coding/review intelligence, verified platform.claude.com 2026-12-05. $2.00/$10.00 per MTok ($0.10-$0.20 cache read). Default Claude consensus seat from Antigravity. Adaptive thinking via output_config.effort (low/medium/high); rejects temperature.",
+      "context_window": 1000000,
+      "max_output_tokens": 64000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "max_image_size_mb": 20.0,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "claude-haiku-5-5",
+      "friendly_name": "Anthropic (Claude Haiku 5.5)",
+      "aliases": [
+        "haiku-5.5",
+        "claude-haiku-5.5",
+        "haiku5.5",
+        "haiku"
+      ],
+      "intelligence_score": 16,
+      "description": "Claude Haiku 5.5 (200K standard / 1M extended context, 64K output) - Fast, ultra-low-cost seat, verified platform.claude.com 2026-12-05. $0.10/$0.50 per MTok up to 100K input tokens ($0.50/$2.50 above 100K). Adaptive thinking via output_config.effort; rejects temperature.",
+      "context_window": 200000,
+      "max_output_tokens": 64000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "max_image_size_mb": 20.0,
+      "default_reasoning_effort": "low",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "claude-fable-5-2",
+      "friendly_name": "Anthropic (Claude Fable 5.2)",
+      "aliases": [
+        "fable-5.2",
+        "claude-fable-5.2"
+      ],
+      "intelligence_score": 20,
+      "description": "Claude Fable 5.2 (1M context, 64K output) - Highest-tier Anthropic reasoning model, verified platform.claude.com 2026-12-05. EXPENSIVE: $8.00/$40.00 per MTok ($0.20 cache read) - omit from routine ANTHROPIC_ALLOWED_MODELS; reserve for explicit tail-risk escalation.",
+      "context_window": 1000000,
+      "max_output_tokens": 64000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "max_image_size_mb": 20.0,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    }
+  ]
+}

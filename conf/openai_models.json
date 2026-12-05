@@ -554,6 +554,80 @@
       "default_reasoning_effort": "medium",
       "allow_code_generation": true,
       "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6.1-terra",
+      "friendly_name": "OpenAI (GPT-6.1 Terra)",
+      "aliases": [
+        "gpt6.1-terra",
+        "6.1-terra"
+      ],
+      "intelligence_score": 19,
+      "description": "GPT-6.1 Terra (1.05M context, 128K output) - Balanced mid-tier optimized for visual reasoning, document/chart interpretation, computer use, and efficient coding, verified developers.openai.com 2026-12-05. $1.00/$5.00 per MTok ($0.05 cached input); prompts over 272K input tokens bill 2x input and 1.5x output. Reasoning effort low/medium (default)/high/xhigh/max.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6.2-sol",
+      "friendly_name": "OpenAI (GPT-6.2 Sol)",
+      "aliases": [
+        "gpt6.2-sol",
+        "gpt-6.2",
+        "gpt6.2",
+        "6.2-sol"
+      ],
+      "intelligence_score": 20,
+      "description": "GPT-6.2 Sol (1.05M context, 128K output) - Latest GPT-6.2 balanced coding and multi-step workflow tier (released Nov 2026), verified developers.openai.com 2026-12-05. $2.00/$10.00 per MTok ($0.10 cached input) - same price as gpt-6.1-sol; prompts over 272K input tokens bill 2x input and 1.5x output. Primary OpenAI coding/against seat. Reasoning effort low/medium (default)/high/xhigh/max.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6.2-astra",
+      "friendly_name": "OpenAI (GPT-6.2 Astra)",
+      "aliases": [
+        "gpt6.2-astra",
+        "6.2-astra"
+      ],
+      "intelligence_score": 20,
+      "description": "GPT-6.2 Astra (1.05M context, 128K output) - OpenAI's flagship frontier reasoning and autonomous-agent model (released Nov 2026), verified developers.openai.com 2026-12-05. $8.00/$40.00 per MTok ($0.40 cached input; $16/$60 above 272K input tokens) - 20% cheaper than gpt-6-astra ($10/$50). Reserve for tail-risk validation and foundational consensus escalation. Reasoning effort low/medium (default)/high/xhigh/max.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
     }
   ]
 }

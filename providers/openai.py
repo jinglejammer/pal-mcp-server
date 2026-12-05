@@ -114,10 +114,13 @@ class OpenAIModelProvider(RegistryBackedProviderMixin, OpenAICompatibleProvider)
             return None
 
         if category == ToolModelCategory.EXTENDED_REASONING:
-            # Prefer models with extended thinking support
-            # GPT-5.4 Pro and Codex models first for deep reasoning
             preferred = find_first(
                 [
+                    "gpt-6.2-astra",
+                    "gpt-6-astra",
+                    "gpt-6.2-sol",
+                    "gpt-6.1-sol",
+                    "gpt-6.1-terra",
                     "gpt-5.4-pro",
                     "gpt-5.3-codex",
                     "gpt-5.4",
@@ -133,10 +136,12 @@ class OpenAIModelProvider(RegistryBackedProviderMixin, OpenAICompatibleProvider)
             return preferred if preferred else allowed_models[0]
 
         elif category == ToolModelCategory.FAST_RESPONSE:
-            # Prefer fast, cost-efficient models
-            # GPT-5.4 and GPT-5.2 for speed
             preferred = find_first(
                 [
+                    "gpt-6-luna",
+                    "gpt-6.1-terra",
+                    "gpt-6.2-sol",
+                    "gpt-6.1-sol",
                     "gpt-5.4",
                     "gpt-5.2",
                     "gpt-5",
@@ -149,10 +154,12 @@ class OpenAIModelProvider(RegistryBackedProviderMixin, OpenAICompatibleProvider)
             return preferred if preferred else allowed_models[0]
 
         else:  # BALANCED or default
-            # Prefer balanced performance/cost models
-            # Include GPT-5.4 family for latest capabilities
             preferred = find_first(
                 [
+                    "gpt-6.2-sol",
+                    "gpt-6.1-sol",
+                    "gpt-6.1-terra",
+                    "gpt-6-luna",
                     "gpt-5.4",
                     "gpt-5.2",
                     "gpt-5.3-codex",

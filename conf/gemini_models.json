@@ -283,6 +283,72 @@
       "supports_images": true,
       "supports_temperature": true,
       "max_image_size_mb": 20.0
+    },
+    {
+      "model_name": "gemini-4-hydrogen",
+      "friendly_name": "Gemini (4 Hydrogen)",
+      "aliases": [
+        "gemini4-hydrogen",
+        "hydrogen"
+      ],
+      "intelligence_score": 20,
+      "description": "Gemini 4 Hydrogen (1M context, 65K output) - Fast, highly efficient Gemini 4 model optimized for everyday coding, execution, and agentic workflows, verified ai.google.dev 2026-12-05. $1.50/$7.50 per MTok. Uses string thinking_level (LOW/MEDIUM/HIGH/XHIGH; rejects MINIMAL and integer thinking_budget).",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 32768,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "allow_code_generation": true,
+      "max_image_size_mb": 32.0
+    },
+    {
+      "model_name": "gemini-4-neon",
+      "friendly_name": "Gemini (4 Neon)",
+      "aliases": [
+        "gemini4-neon",
+        "neon"
+      ],
+      "intelligence_score": 20,
+      "description": "Gemini 4 Neon (1M context, 65K output) - Mid-tier Gemini 4 model balancing depth and efficiency for complex coding and workflows, verified ai.google.dev 2026-12-05. $3.00/$15.00 per MTok. Uses string thinking_level (LOW/MEDIUM/HIGH/XHIGH; rejects MINIMAL and integer thinking_budget).",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "max_thinking_tokens": 32768,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "allow_code_generation": true,
+      "max_image_size_mb": 32.0
+    },
+    {
+      "model_name": "gemini-4-carbon",
+      "friendly_name": "Gemini (4 Carbon)",
+      "aliases": [
+        "gemini4-carbon",
+        "carbon"
+      ],
+      "intelligence_score": 20,
+      "description": "Gemini 4 Carbon (1M context, 32K output) - Google's flagship frontier reasoning model for deep architecture, complex software engineering, and security review, verified ai.google.dev 2026-12-05. $4.00/$20.00 per MTok ($0.20 cached input; standard rate effective Dec 1 2026). Uses string thinking_level (LOW/MEDIUM/HIGH; rejects MINIMAL and integer thinking_budget).",
+      "context_window": 1048576,
+      "max_output_tokens": 32768,
+      "max_thinking_tokens": 32768,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "allow_code_generation": true,
+      "max_image_size_mb": 32.0
     }
   ]
 }
