@@ -21,12 +21,15 @@ from providers.shared import ProviderType
 
 def test_dec2026_openai_models_registered():
     registry = OpenAIModelRegistry()
-    for name in ("gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-luna"):
+    for name in ("gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-luna"):
         cap = registry.resolve(name)
         assert cap is not None, f"missing OpenAI model {name}"
         assert cap.provider == ProviderType.OPENAI
         assert cap.use_openai_response_api is True
 
+    assert registry.resolve("astra").model_name == "gpt-6.3-astra"
+    assert registry.resolve("gpt-6.3").model_name == "gpt-6.3-astra"
+    assert registry.resolve("6.3-astra").model_name == "gpt-6.3-astra"
     assert registry.resolve("gpt-6.2").model_name == "gpt-6.2-sol"
     assert registry.resolve("6.2-astra").model_name == "gpt-6.2-astra"
     assert registry.resolve("6.1-terra").model_name == "gpt-6.1-terra"
@@ -34,10 +37,25 @@ def test_dec2026_openai_models_registered():
     provider = OpenAIModelProvider(api_key="test-key")
     from tools.models import ToolModelCategory
 
-    allowed = ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"]
+    allowed = ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"]
     assert provider.get_preferred_model(ToolModelCategory.BALANCED, allowed) == "gpt-6.2-sol"
     assert provider.get_preferred_model(ToolModelCategory.FAST_RESPONSE, allowed) == "gpt-6-luna"
-    assert provider.get_preferred_model(ToolModelCategory.EXTENDED_REASONING, allowed) == "gpt-6.2-astra"
+    assert provider.get_preferred_model(ToolModelCategory.EXTENDED_REASONING, allowed) == "gpt-6.3-astra"
+
+    # Responses API usage objects expose input_tokens / output_tokens rather than prompt_tokens / completion_tokens
+    class _ResponsesUsage:
+        input_tokens = 42
+        output_tokens = 18
+        total_tokens = 60
+
+    class _ResponsesEnvelope:
+        usage = _ResponsesUsage()
+
+    assert provider._extract_usage(_ResponsesEnvelope()) == {
+        "input_tokens": 42,
+        "output_tokens": 18,
+        "total_tokens": 60,
+    }
 
 
 def test_dec2026_gemini_4_models_and_thinking_level():

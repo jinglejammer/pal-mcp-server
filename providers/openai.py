@@ -116,6 +116,7 @@ class OpenAIModelProvider(RegistryBackedProviderMixin, OpenAICompatibleProvider)
         if category == ToolModelCategory.EXTENDED_REASONING:
             preferred = find_first(
                 [
+                    "gpt-6.3-astra",
                     "gpt-6.2-astra",
                     "gpt-6-astra",
                     "gpt-6.2-sol",

@@ -432,9 +432,9 @@ class OpenAICompatibleProvider(ModelProvider):
         else:
             logging.debug(f"Omitting 'store' parameter for OpenRouter provider (model: {model_name})")
 
-        # Add max tokens if specified (using max_completion_tokens for responses endpoint)
+        # Add max tokens if specified (Responses API takes max_output_tokens, minimum 16)
         if max_output_tokens:
-            completion_params["max_completion_tokens"] = max_output_tokens
+            completion_params["max_output_tokens"] = max(max_output_tokens, 16)
 
         # For responses endpoint, we only add parameters that are explicitly supported
         # Remove unsupported chat completion parameters that may cause API errors
@@ -712,10 +712,18 @@ class OpenAICompatibleProvider(ModelProvider):
         usage = {}
 
         if hasattr(response, "usage") and response.usage:
-            # Safely extract token counts with None handling
-            usage["input_tokens"] = getattr(response.usage, "prompt_tokens", 0) or 0
-            usage["output_tokens"] = getattr(response.usage, "completion_tokens", 0) or 0
-            usage["total_tokens"] = getattr(response.usage, "total_tokens", 0) or 0
+            # Chat Completions uses prompt_tokens/completion_tokens; Responses API uses input_tokens/output_tokens.
+            # Check isinstance(..., int) so unspec'd unittest.Mock attributes don't shadow prompt_tokens.
+            raw_in = getattr(response.usage, "prompt_tokens", None)
+            if not isinstance(raw_in, int):
+                raw_in = getattr(response.usage, "input_tokens", None)
+            raw_out = getattr(response.usage, "completion_tokens", None)
+            if not isinstance(raw_out, int):
+                raw_out = getattr(response.usage, "output_tokens", None)
+            raw_tot = getattr(response.usage, "total_tokens", None)
+            usage["input_tokens"] = raw_in if isinstance(raw_in, int) else 0
+            usage["output_tokens"] = raw_out if isinstance(raw_out, int) else 0
+            usage["total_tokens"] = raw_tot if isinstance(raw_tot, int) else 0
 
         return usage
 

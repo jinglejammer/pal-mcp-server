@@ -487,11 +487,10 @@
       "model_name": "gpt-6-astra",
       "friendly_name": "OpenAI (GPT-6 Astra)",
       "aliases": [
-        "gpt6-astra",
-        "astra"
+        "gpt6-astra"
       ],
       "intelligence_score": 20,
-      "description": "GPT-6 Astra (1.05M context, 128K output) - OpenAI's most capable model (flagship, no preview label), verified developers.openai.com 2026-09-29. $10/$50 per MTok; prompts over 272K input tokens bill 2x input and 1.5x output for the whole request. Reasoning effort low/medium/high/xhigh/max (none and minimal unsupported). The docs state no default: medium is chosen here, and PAL sends default_reasoning_effort on every call. Replaces gpt-5.5-pro ($30/$180) for tail-risk consults. Knowledge cutoff Apr 30 2026.",
+      "description": "GPT-6 Astra (1.05M context, 128K output) - OpenAI's Sep 2026 flagship ($10/$50 per MTok), verified developers.openai.com 2026-09-29. Superseded by gpt-6.3-astra ($8/$40, stronger and 20% cheaper); removed from OPENAI_ALLOWED_MODELS 2026-12-13.",
       "context_window": 1050000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
@@ -613,7 +612,34 @@
         "6.2-astra"
       ],
       "intelligence_score": 20,
-      "description": "GPT-6.2 Astra (1.05M context, 128K output) - OpenAI's flagship frontier reasoning and autonomous-agent model (released Nov 2026), verified developers.openai.com 2026-12-05. $8.00/$40.00 per MTok ($0.40 cached input; $16/$60 above 272K input tokens) - 20% cheaper than gpt-6-astra ($10/$50). Reserve for tail-risk validation and foundational consensus escalation. Reasoning effort low/medium (default)/high/xhigh/max.",
+      "description": "GPT-6.2 Astra (1.05M context, 128K output) - OpenAI's Nov 2026 flagship ($8.00/$40.00 per MTok), verified developers.openai.com 2026-12-05. Superseded by gpt-6.3-astra at identical $8/$40 pricing; removed from OPENAI_ALLOWED_MODELS 2026-12-13.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6.3-astra",
+      "friendly_name": "OpenAI (GPT-6.3 Astra)",
+      "aliases": [
+        "gpt6.3-astra",
+        "6.3-astra",
+        "gpt-6.3",
+        "gpt6.3",
+        "astra"
+      ],
+      "intelligence_score": 20,
+      "description": "GPT-6.3 Astra (1.05M context, 128K output) - OpenAI's flagship frontier reasoning, coding, and autonomous-agent model (released Dec 11 2026), verified developers.openai.com 2026-12-13. $8.00/$40.00 per MTok ($0.40 cached input; $16/$60 above 272K input tokens) - same price as gpt-6.2-astra. Use for high-blast-radius consensus diffs and split-verdict escalations. Reasoning effort low/medium (default)/high/xhigh/max. Knowledge cutoff May 18 2026.",
       "context_window": 1050000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
